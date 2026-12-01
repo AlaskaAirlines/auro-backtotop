@@ -77,11 +77,6 @@ export class AuroBackToTop extends LitElement {
     /**
      * @private
      */
-    this.hidden = true;
-
-    /**
-     * @private
-     */
     this.lastKnownScrollPosition = 0;
 
     /**
@@ -115,15 +110,21 @@ export class AuroBackToTop extends LitElement {
         type: Boolean,
         reflect: true,
       },
-      hidden: {
-        type: Boolean,
-        reflect: true
-      },
+
+      /**
+       * @private
+       */
       interactionActive: {
-        type: Boolean
+        type: Boolean,
+        attribute: false
       },
+
+      /**
+       * @private
+       */
       lastScrollDirectionUp: {
-        type: Boolean
+        type: Boolean,
+        attribute: false
       },
 
       /**
@@ -178,6 +179,8 @@ export class AuroBackToTop extends LitElement {
    * @returns {void}
    */
   updateVisibility() {
+    // `hidden` is the native HTMLElement property, which reflects to the
+    // `hidden` attribute that `:host([hidden])` uses to hide the button.
     this.hidden = this.lastKnownScrollPosition < this.yPosShowButton;
   }
 
