@@ -7,12 +7,20 @@ Key capabilities:
 - **Expands on hover**: The button always shows only an arrow-up icon until a pointer moves over it, then shows its text.
 - **Quieter style**: Set `variant="secondary"` for a less prominent button.
 
+**Example:**
+```html
+<auro-backtotop>
+  <span slot="ariaLabel">Back to top</span>
+  Back to top
+</auro-backtotop>
+```
+
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type                     | Default   | Description                                                                                                                                                      |
-| ---------- | ---------- | --------- | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| disabled   | disabled   |           | boolean                  |           | Turns the button off, so it's shown in a muted style and can't be clicked. Doesn't currently stop a tap on a touch screen from scrolling to the top of the page. |
-| variant    | variant    |           | `primary` \| `secondary` | `primary` | Sets the button's visual emphasis. `primary` uses auro-button's strongest style, and `secondary` a quieter one.                                                  |
+| Properties | Attributes | Modifiers | Type                     | Default   | Category | Description                                                                                                                                                      |
+| ---------- | ---------- | --------- | ------------------------ | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| disabled   | disabled   |           | boolean                  |           | ui       | Turns the button off, so it's shown in a muted style and can't be clicked. Doesn't currently stop a tap on a touch screen from scrolling to the top of the page. |
+| variant    | variant    |           | `primary` \| `secondary` | `primary` | ui       | Sets the button's visual emphasis. `primary` uses auro-button's strongest style, and `secondary` a quieter one.                                                  |
 
 ### Methods
 
@@ -22,10 +30,10 @@ Key capabilities:
 
 ### Slots
 
-| Name      | Description                                                                                                                                                                                   |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| (default) | Text shown beside the icon while a pointer is over the button, such as "Back to top". Screen readers read the `ariaLabel` slot instead.                                                       |
-| ariaLabel | Text read by screen readers in place of the visible label, such as "Back to top". Set it on every back-to-top button, because the fallback, "arrow-up", names the icon instead of the action. |
+| Name      | Category | Description                                                                                                                                                                                   |
+| --------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (default) | ui       | Text shown beside the icon while a pointer is over the button, such as "Back to top". Screen readers read the `ariaLabel` slot instead.                                                       |
+| ariaLabel | a11y     | Text read by screen readers in place of the visible label, such as "Back to top". Set it on every back-to-top button, because the fallback, "arrow-up", names the icon instead of the action. |
 
 ### CSS shadow parts
 
