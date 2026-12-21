@@ -21,17 +21,19 @@ import styleCss from "./styles/style.scss";
  * - **Expands on hover**: The button always shows only an arrow-up icon until a pointer moves over it, then shows its text.
  * - **Quieter style**: Set `variant="secondary"` for a less prominent button.
  *
- * @example
+ * **Example:**
+ * ```html
  * <auro-backtotop>
  *   <span slot="ariaLabel">Back to top</span>
  *   Back to top
  * </auro-backtotop>
+ * ```
  *
  * @summary A fixed button that returns people to the top of a long page.
  * @customElement auro-backtotop
  *
- * @slot - Text shown beside the icon while a pointer is over the button, such as "Back to top". Screen readers read the `ariaLabel` slot instead.
- * @slot ariaLabel - Text read by screen readers in place of the visible label, such as "Back to top". Set it on every back-to-top button, because the fallback, "arrow-up", names the icon instead of the action.
+ * @slot - Text shown beside the icon while a pointer is over the button, such as "Back to top". Screen readers read the `ariaLabel` slot instead. {@category ui}
+ * @slot ariaLabel - Text read by screen readers in place of the visible label, such as "Back to top". Set it on every back-to-top button, because the fallback, "arrow-up", names the icon instead of the action. {@category a11y}
  * @csspart button - The `auro-button` element that holds the arrow-up icon and text.
  * @csspart icon - The `auro-icon` element that shows the arrow-up icon.
  * @csspart text - The `<span>` that holds the text shown beside the icon while a pointer is over the button.
@@ -105,6 +107,7 @@ export class AuroBackToTop extends LitElement {
 
       /**
        * Turns the button off, so it's shown in a muted style and can't be clicked. Doesn't currently stop a tap on a touch screen from scrolling to the top of the page.
+       * @category ui
        */
       disabled: {
         type: Boolean,
@@ -131,6 +134,7 @@ export class AuroBackToTop extends LitElement {
        * Sets the button's visual emphasis. `primary` uses auro-button's strongest style, and `secondary` a quieter one.
        * @type {'primary' | 'secondary'}
        * @default 'primary'
+       * @category ui
        */
       variant: {
         type: String,
